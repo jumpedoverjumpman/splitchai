@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPLITCHAI // SETTLEMENT ENGINE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="studioBgCanvas"></canvas>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <main class="mac-window">
+    <div class="mac-titlebar">
+      <div class="traffic-lights">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <div class="url-bar">splitchai.local // settlement-engine</div>
+      <div class="window-badge">SYS.05 // PRO</div>
+    </div>
+
+    <div class="window-body">
+      <header class="hero">
+        <div class="hero-left">
+          <div class="pill-tag">ZERO-LOGIN INR LEDGER &amp; UPI ENGINE</div>
+          <h1>Split Every Tab.<br />Zero Friction.</h1>
+          <p class="subtitle">Log shared hangout expenses, calculate the fewest possible UPI transfers, and export studio-grade receipts—all locally in your browser.</p>
+
+          <div class="hero-actions">
+            <button id="shareLinkBtn" class="btn-primary">Copy Shareable Link &rarr;</button>
+            <button id="exportReceiptBtn" class="btn-glass">Export Receipt .PNG</button>
+            <button id="loadSampleBtn" class="btn-glass">Sample Hangout</button>
+            <button id="clearAllBtn" class="btn-glass">Reset</button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <canvas id="asciiChaiCanvas" width="360" height="230"></canvas>
+        </div>
+      </header>
+
+      <section class="top-grid">
+        <div id="daemonBox" class="glass-card daemon-card">
+          <div class="card-kicker">CHAI-DAEMON // LIVE OBSERVER</div>
+          <div class="daemon-inner">
+            <pre id="daemonArt" class="daemon-art"></pre>
+            <div class="speech-box">
+              <div class="speech-prefix">SYSTEM_FEED &gt;</div>
+              <p id="daemonSpeech" class="daemon-speech"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card summary-card">
+          <div class="card-kicker">GROUP TELEMETRY // INR</div>
+          <div class="metrics-row">
+            <div class="metric">
+              <span class="metric-label">TOTAL SPEND</span>
+              <span id="totalSpendVal" class="metric-val">₹0.00</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">PER PERSON</span>
+              <span id="avgSpendVal" class="metric-val">₹0.00</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">CREW SIZE</span>
+              <span id="crewSizeVal" class="metric-val">0</span>
+            </div>
+          </div>
+          <div id="balancesList" class="balances-list"></div>
+        </div>
+      </section>
+
+      <section class="main-grid">
+        <div class="glass-card">
+          <div class="card-kicker">01 // CREW ROSTER</div>
+          <h3>Manage Hangout Members</h3>
+          <div class="input-row" style="margin-top:10px;">
+            <input type="text" id="memberNameInput" placeholder="Add member name (e.g., Kabir)..." maxlength="24" />
+            <button id="addMemberBtn" class="btn-primary">+ Add</button>
+          </div>
+          <div id="membersChips" class="chips-wrap"></div>
+
+          <hr class="divider" />
+
+          <div class="card-kicker">02 // LOG TAB EXPENSE</div>
+          <h3>Record New Bill</h3>
+          <form id="expenseForm" class="expense-form">
+            <input type="text" id="expDescInput" placeholder="Description (e.g., Masala Chai & Bun Maska)" maxlength="48" required />
+            <div class="input-row">
+              <input type="number" id="expAmountInput" placeholder="Amount in INR (₹)" min="0.01" step="0.01" required />
+              <select id="expPaidBySelect" aria-label="Paid by"></select>
+            </div>
+
+            <div class="split-header">
+              <span>SPLIT BETWEEN</span>
+              <button type="button" id="selectAllSplitBtn" class="btn-mini">Select All</button>
+            </div>
+            <div id="splitCheckboxes" class="split-checkboxes"></div>
+
+            <button type="submit" class="btn-primary" style="width:100%;margin-top:8px;">Record Expense to Ledger &rarr;</button>
+          </form>
+        </div>
+
+        <div class="glass-card">
+          <div class="settlement-header">
+            <div>
+              <div class="card-kicker">03 // OPTIMAL SETTLEMENTS</div>
+              <h3>Minimum UPI Transfers</h3>
+            </div>
+            <button id="copyUpiBtn" class="btn-glass">Copy UPI List</button>
+          </div>
+          <div id="settlementsList" class="settlements-list"></div>
+
+          <hr class="divider" />
+
+          <div class="card-kicker">04 // ITEMIZED LEDGER</div>
+          <h3>Recorded Expenses</h3>
+          <div id="expensesList" class="expenses-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
